@@ -164,7 +164,7 @@ export const messages = contextUsagePlugin.messages({
 	"zh-Hans": {
 		commandTitle: "上下文用量",
 		commandSearchTerm: "/context",
-		chipLabel: (percent: number) => `上下文 ${percent}%`,
+		chipLabel: (percent: number) => `Context ${percent}%`,
 		chipTitle: (used: string, window: string, percent: number) =>
 			`上下文用量：${used} / ${window} tokens（${percent}%）。点击查看明细。`,
 		chipUnknown: "上下文 –",
