@@ -101,6 +101,12 @@ pi-roam plugin install npm:acme-context-usage@0.4.0 --yes
 
 或在 **Add plugin** 里填 `npm:acme-context-usage`。
 
+> **Windows 提示**：`pi-roam plugin install` 在 Windows 上可能失败（Pi Roam 的已知 Windows 待办）：
+> - 若报 `tar: Cannot connect to C: resolve failed`，说明 PATH 里 Git 的 GNU tar 排在 `C:\Windows\System32` 的 bsdtar 前面，把 `C:\Windows\System32` 放到 PATH 最前面后重启 Pi；
+> - 若报 `staging ... failed: EPERM ... symlink`，说明当前账户没有创建符号链接的权限（需开启 Windows 开发者模式或以管理员运行）。
+>
+> 两条都不满足时，用下面的「方式 C（手动放置）」：`npm pack acme-context-usage`，解压后把文件夹放到 `%USERPROFILE%\.config\pi\server\default\plugins\context-usage\`，再 `pi-roam apply`。
+
 发布自己的一份（维护者）：
 
 ```sh
