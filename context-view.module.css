@@ -816,6 +816,7 @@
 .footerChip {
 	color: var(--semantic-color-text-secondary);
 	font: inherit;
+	font-size: var(--semantic-typography-ui-secondary-font-size);
 }
 
 .footerChip:hover {
