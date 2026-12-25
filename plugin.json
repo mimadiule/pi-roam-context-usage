@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "acme.context-usage",
+	"version": "0.3.0",
+	"title": "Context Usage",
+	"description": "A context dashboard for a session: a Context pane with the window's occupancy, what the context is made of (prompt, tools, messages, calls, results, images), its timeline across requests and its events, plus a chip in the composer's footer row and a Context usage command in Cmd+K."
+}

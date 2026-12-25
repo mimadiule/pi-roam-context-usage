@@ -1,0 +1,831 @@
+/* The context dashboard: Elanor's semantic tokens for every surface and text; a category's own colour comes in as
+   --ctx-color (set inline per row, segment and tile), so the light and dark themes both keep their contrast. */
+
+.dashboard {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	height: 100%;
+	overflow-y: auto;
+	padding: 12px;
+	box-sizing: border-box;
+	font-variant-numeric: tabular-nums;
+}
+
+.notice {
+	padding: 16px;
+	color: var(--semantic-color-text-secondary);
+	font-size: 13px;
+}
+
+/* One card: its header with a small hue badge, its body a column with a small gap. */
+.card {
+	--i: 0;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px 14px 14px;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: 14px;
+	background: var(--semantic-color-background-surface);
+	box-shadow: 0 1px 2px color-mix(in srgb, var(--semantic-color-text-primary) 6%, transparent);
+	animation: rise 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+	animation-delay: calc(var(--i) * 70ms);
+}
+
+.head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.badge {
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 7px;
+	color: #fff;
+	font-size: 11px;
+	flex: none;
+	background: linear-gradient(135deg, #6366f1, #a855f7);
+	box-shadow: 0 1px 4px color-mix(in srgb, #6366f1 40%, transparent);
+}
+
+.title {
+	font-size: 13px;
+	font-weight: 650;
+	letter-spacing: 0.01em;
+	color: var(--semantic-color-text-primary);
+}
+
+.headSpacer {
+	flex: 1;
+}
+
+.note {
+	font-size: 11.5px;
+	color: var(--semantic-color-text-secondary);
+}
+
+.subdued {
+	font-size: 11.5px;
+	color: var(--semantic-color-text-secondary);
+}
+
+/* A fixed-height line for the hovered category's share: the text changes on hover, the card's height never does. */
+.focusLine {
+	display: block;
+	min-block-size: 16px;
+	line-height: 16px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* The overview: the donut beside the headline figures. */
+.hero {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.heroSide {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex: 1 1 160px;
+	min-width: 0;
+}
+
+.donutWrap {
+	position: relative;
+	width: 128px;
+	height: 128px;
+	flex: none;
+}
+
+.donut {
+	display: block;
+	overflow: visible;
+}
+
+.donutTrack {
+	fill: none;
+	stroke: color-mix(in srgb, var(--semantic-color-text-primary) 10%, transparent);
+	stroke-width: 5;
+}
+
+.donutSeg {
+	fill: none;
+	stroke-width: 5;
+	/* The arcs begin at twelve o'clock: the CSS rotation (not an SVG transform attribute, which transform-origin would
+	   rotate twice) turns the circle's three o'clock start, and the dash offset walks each arc to its share. */
+	transform: rotate(-90deg);
+	transform-box: view-box;
+	transform-origin: 21px 21px;
+	transition:
+		opacity 0.18s ease,
+		stroke-width 0.2s ease,
+		filter 0.2s ease;
+	cursor: pointer;
+}
+
+.donutDim .donutSeg {
+	opacity: 0.28;
+}
+
+/* Hovering an arc only thickens its stroke (whose hit area never shrinks under the pointer), no transform: a scaled
+   circle could move its inner edge past the pointer and flicker the highlight. */
+.donutDim .donutSegOn {
+	opacity: 1;
+	stroke-width: 6.6;
+	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.donutCenter {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1px;
+	padding: 0 22px;
+	pointer-events: none;
+	text-align: center;
+}
+
+.donutValue {
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
+	color: var(--semantic-color-text-primary);
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.donutLabel {
+	font-size: 10px;
+	color: var(--semantic-color-text-secondary);
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.windowBar {
+	height: 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 10%, transparent);
+	overflow: hidden;
+}
+
+.windowFill {
+	height: 100%;
+	min-width: 4px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, color-mix(in srgb, var(--occ) 70%, #fff), var(--occ));
+	transition:
+		width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+		background 0.3s ease;
+}
+
+/* The grid of stat tiles. */
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+	gap: 6px;
+}
+
+.tile {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	padding: 7px 9px;
+	border: 1px solid color-mix(in srgb, var(--semantic-color-text-primary) 6%, transparent);
+	border-radius: 9px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 4%, transparent);
+}
+
+.tileLabel {
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--semantic-color-text-secondary);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.tileValue {
+	font-size: 14px;
+	font-weight: 650;
+	color: var(--semantic-color-text-primary);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.meter {
+	height: 4px;
+	margin-top: 2px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 10%, transparent);
+	overflow: hidden;
+}
+
+.meterFill {
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #22c55e, #86efac);
+	transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The composition: the stacked bar, its legend chips, the category rows, the treemap and an item's text. */
+.stack {
+	display: flex;
+	align-items: stretch;
+	gap: 2px;
+	height: 16px;
+	padding: 0;
+	border: none;
+	border-radius: 8px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 8%, transparent);
+	overflow: hidden;
+}
+
+.seg {
+	flex: none;
+	min-width: 2px;
+	padding: 0;
+	border: none;
+	cursor: pointer;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--ctx-color) 78%, #fff), var(--ctx-color));
+	transition:
+		filter 0.16s ease,
+		transform 0.16s ease,
+		width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seg:hover,
+.segOn {
+	filter: brightness(1.12) saturate(1.08);
+	transform: scaleY(1.14);
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 6px;
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 2px 7px 2px 5px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ctx-color) 13%, transparent);
+	color: inherit;
+	font: inherit;
+	font-size: 11px;
+	cursor: pointer;
+	transition:
+		background 0.15s ease,
+		border-color 0.15s ease;
+}
+
+.chip:hover,
+.chipOn {
+	border-color: color-mix(in srgb, var(--ctx-color) 45%, transparent);
+	background: color-mix(in srgb, var(--ctx-color) 24%, transparent);
+}
+
+.chipDot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--ctx-color);
+	flex: none;
+}
+
+.chipValue {
+	color: var(--semantic-color-text-secondary);
+}
+
+.cats {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.cat {
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 3%, transparent);
+	overflow: hidden;
+	transition:
+		background 0.18s ease,
+		border-color 0.18s ease;
+}
+
+.catOpen {
+	border-color: color-mix(in srgb, var(--ctx-color) 32%, transparent);
+	background: color-mix(in srgb, var(--ctx-color) 6%, transparent);
+}
+
+.catHead {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	padding: 7px 8px;
+	border: none;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 12.5px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.catDot {
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+	background: var(--ctx-color);
+	flex: none;
+}
+
+.catName {
+	flex: 1;
+	min-width: 0;
+	font-weight: 550;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.catMeter {
+	width: 42px;
+	height: 4px;
+	border-radius: 2px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 10%, transparent);
+	overflow: hidden;
+	flex: none;
+}
+
+.catMeterFill {
+	height: 100%;
+	border-radius: 2px;
+	background: var(--ctx-color);
+	transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.catValue {
+	flex: none;
+	font-size: 11.5px;
+	color: var(--semantic-color-text-secondary);
+}
+
+.chev {
+	width: 12px;
+	height: 12px;
+	flex: none;
+	opacity: 0.55;
+	transition: transform 0.18s ease;
+}
+
+.chevOpen {
+	transform: rotate(90deg);
+}
+
+.items {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 0 6px 6px 8px;
+}
+
+.item {
+	border-radius: 8px;
+}
+
+.itemHead {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	padding: 4px 6px;
+	border: none;
+	border-radius: 8px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 12px;
+	text-align: left;
+	cursor: pointer;
+	transition: background 0.14s ease;
+}
+
+.itemHead:hover {
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 6%, transparent);
+}
+
+.itemOpen {
+	background: color-mix(in srgb, var(--ctx-color) 12%, transparent);
+}
+
+.itemTitle {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.itemError .itemTitle {
+	color: var(--semantic-color-text-negative);
+}
+
+.itemSub {
+	flex: none;
+	padding: 1px 5px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 7%, transparent);
+	color: var(--semantic-color-text-secondary);
+	font-size: 10px;
+	max-width: 45%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.itemSubMcp {
+	background: color-mix(in srgb, #8b5cf6 18%, transparent);
+	color: #8b5cf6;
+}
+
+.itemSubSkill {
+	background: color-mix(in srgb, #14b8a6 18%, transparent);
+	color: #0d9488;
+}
+
+.itemTokens {
+	flex: none;
+	font-size: 11px;
+	color: var(--semantic-color-text-secondary);
+}
+
+.itemBody {
+	margin: 4px 0 8px;
+	padding: 8px 10px;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: 8px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 4%, transparent);
+	max-height: 260px;
+	overflow: auto;
+	white-space: pre-wrap;
+	word-break: break-word;
+	font-family: var(--semantic-font-family-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+	font-size: 11.5px;
+	line-height: 1.5;
+	color: var(--semantic-color-text-primary);
+}
+
+.itemBodyFoot {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 6px;
+}
+
+/* The map: a treemap of the composition's items, each block sized by tokens and coloured by category. */
+.treemap {
+	position: relative;
+	width: 100%;
+	height: 232px;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 4%, transparent);
+	overflow: hidden;
+}
+
+.tmTile {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 4px 5px;
+	border: none;
+	border-radius: 6px;
+	color: #fff;
+	text-align: left;
+	cursor: pointer;
+	overflow: hidden;
+	background: linear-gradient(135deg, color-mix(in srgb, var(--ctx-color) 82%, #fff), var(--ctx-color));
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+	transition:
+		filter 0.15s ease,
+		transform 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.tmTile:hover {
+	filter: brightness(1.1);
+	transform: scale(1.02);
+	z-index: 2;
+}
+
+.tmTileOn {
+	box-shadow:
+		inset 0 0 0 2px #fff,
+		0 2px 8px rgba(0, 0, 0, 0.3);
+	z-index: 3;
+}
+
+.tmTitle {
+	font-size: 10.5px;
+	font-weight: 600;
+	line-height: 1.2;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.tmTokens {
+	font-size: 9.5px;
+	opacity: 0.9;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* The timeline: bars over the window line, a hover tip, the picked step's figures. */
+.chart {
+	position: relative;
+	padding-top: 26px;
+}
+
+.bars {
+	display: flex;
+	align-items: flex-end;
+	gap: 2px;
+	height: 108px;
+}
+
+.barBtn {
+	flex: 1;
+	min-width: 3px;
+	height: 100%;
+	display: flex;
+	align-items: flex-end;
+	padding: 0;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+}
+
+.bar {
+	width: 100%;
+	min-height: 3px;
+	border-radius: 3px 3px 1px 1px;
+	background: linear-gradient(180deg, #60a5fa, #3b82f6);
+	transition:
+		height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.15s ease,
+		opacity 0.15s ease,
+		background 0.2s ease;
+}
+
+.barBtn:hover .bar {
+	filter: brightness(1.16);
+}
+
+.barLive {
+	background: linear-gradient(180deg, #4ade80, #22c55e);
+	animation: breathe 1.8s ease-in-out infinite;
+}
+
+.barOn {
+	background: linear-gradient(180deg, #fbbf24, #f59e0b);
+}
+
+.barDim {
+	opacity: 0.5;
+}
+
+.windowLine {
+	position: absolute;
+	left: 0;
+	right: 0;
+	border-top: 1px dashed color-mix(in srgb, var(--semantic-color-text-primary) 28%, transparent);
+	pointer-events: none;
+}
+
+.windowLineTag {
+	position: absolute;
+	right: 0;
+	bottom: 2px;
+	font-size: 9.5px;
+	color: var(--semantic-color-text-secondary);
+	white-space: nowrap;
+}
+
+.tip {
+	position: absolute;
+	top: 0;
+	transform: translateX(-50%);
+	padding: 3px 8px;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: 8px;
+	background: var(--semantic-color-background-surface);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+	font-size: 11px;
+	color: var(--semantic-color-text-primary);
+	white-space: nowrap;
+	pointer-events: none;
+	z-index: 4;
+	animation: fadeIn 0.12s ease both;
+}
+
+.stepCard {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px 10px;
+	border: 1px solid color-mix(in srgb, var(--semantic-color-text-primary) 7%, transparent);
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 4%, transparent);
+}
+
+.stepRow {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	flex-wrap: wrap;
+	font-size: 12px;
+}
+
+.stepKind {
+	font-weight: 650;
+}
+
+.stepDeltaUp {
+	color: var(--semantic-color-text-positive, #22c55e);
+	font-size: 11.5px;
+}
+
+.stepDeltaDown {
+	color: var(--semantic-color-text-warning, #f59e0b);
+	font-size: 11.5px;
+}
+
+.stepDetail {
+	font-size: 11.5px;
+	color: var(--semantic-color-text-secondary);
+}
+
+.toolbar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+/* The events: a rail with a soft coloured badge per event. */
+.events {
+	display: flex;
+	flex-direction: column;
+}
+
+.event {
+	position: relative;
+	display: flex;
+	gap: 10px;
+	padding-bottom: 12px;
+}
+
+.event::before {
+	content: "";
+	position: absolute;
+	left: 9px;
+	top: 20px;
+	bottom: 0;
+	width: 2px;
+	border-radius: 1px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 10%, transparent);
+}
+
+.event:last-child {
+	padding-bottom: 0;
+}
+
+.event:last-child::before {
+	display: none;
+}
+
+.eventIcon {
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	flex: none;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--ev-color);
+	background: color-mix(in srgb, var(--ev-color) 18%, transparent);
+	box-shadow: 0 0 0 3px var(--semantic-color-background-surface);
+}
+
+.eventBody {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	flex: 1;
+	padding-top: 1px;
+}
+
+.eventTop {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.eventKind {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--semantic-color-text-primary);
+}
+
+.eventDeltaUp {
+	font-size: 11.5px;
+	color: var(--semantic-color-text-positive, #22c55e);
+}
+
+.eventDeltaDown {
+	font-size: 11.5px;
+	color: var(--semantic-color-text-warning, #f59e0b);
+}
+
+.eventTime {
+	font-size: 10.5px;
+	color: var(--semantic-color-text-secondary);
+}
+
+.eventDetail {
+	font-size: 12px;
+	color: var(--semantic-color-text-secondary);
+	word-break: break-word;
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes breathe {
+	0%,
+	100% {
+		filter: brightness(1);
+	}
+	50% {
+		filter: brightness(1.25);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.card,
+	.barLive,
+	.tip {
+		animation: none;
+	}
+}
