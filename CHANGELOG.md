@@ -1,9 +1,13 @@
 # Changelog
 
+## [0.4.0] - 2026-12-25
+
+- The composer footer chip matches the footer's figures: the inherited sans type at the tertiary size (12px), the
+  secondary text colour, the tertiary letter-spacing and tabular numerals.
+- The zh-Hans footer chip reads "Context N%" (Latin), the same glyphs as the footer's other figures.
+
 ## [0.3.0] - 2026-12-25
 
-- The composer footer chip uses the footer's own small secondary type and colour, matching the model picker and the
-  figures beside it.
 - Skills (the `skills` section) and MCP tools (`mcp` tools) are categories of their own in the composition, the
   donut and the overview tiles.
 - A polished dashboard: an occupancy donut of the composition with hover linkage to the legend, rows and stat tiles;

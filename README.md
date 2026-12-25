@@ -82,7 +82,7 @@ pi-roam plugin install git:github.com/mimadiule/pi-roam-context-usage --yes
 pi-roam plugin install https://github.com/mimadiule/pi-roam-context-usage.git --yes
 
 # 3) 固定到某个版本（tag）
-pi-roam plugin install git:github.com/mimadiule/pi-roam-context-usage@v0.3.0 --yes
+pi-roam plugin install git:github.com/mimadiule/pi-roam-context-usage@v0.4.0 --yes
 ```
 
 - `--yes` 用于非交互终端（不加会先展示找到的插件并询问确认）。
@@ -96,7 +96,7 @@ pi-roam plugin install git:github.com/mimadiule/pi-roam-context-usage@v0.3.0 --y
 ```sh
 pi-roam plugin install npm:acme-context-usage --yes
 # 固定版本
-pi-roam plugin install npm:acme-context-usage@0.3.0 --yes
+pi-roam plugin install npm:acme-context-usage@0.4.0 --yes
 ```
 
 或在 **Add plugin** 里填 `npm:acme-context-usage`。
