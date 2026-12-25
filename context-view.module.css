@@ -816,7 +816,9 @@
 .footerChip {
 	color: var(--semantic-color-text-secondary);
 	font: inherit;
-	font-size: var(--semantic-typography-ui-secondary-font-size);
+	font-size: var(--semantic-typography-ui-tertiary-font-size);
+	letter-spacing: var(--semantic-typography-ui-tertiary-letter-spacing);
+	font-variant-numeric: tabular-nums;
 }
 
 .footerChip:hover {
