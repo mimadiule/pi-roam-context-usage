@@ -812,6 +812,16 @@
 	}
 }
 
+/* The chip in the composer's footer row: the same small, quiet type as the footer's model and figures. */
+.footerChip {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.footerChip:hover {
+	color: var(--semantic-color-text-primary);
+}
+
 @keyframes breathe {
 	0%,
 	100% {

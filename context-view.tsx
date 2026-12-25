@@ -174,7 +174,14 @@ export function ContextChip({
 		return { label: t("chipLabel", percent), title: t("chipTitle", used, formatTokens(window), percent) };
 	})();
 	return (
-		<Button data-context-chip="" density="compact" hierarchy="tertiary" title={title} onClick={open}>
+		<Button
+			className={styles.footerChip}
+			data-context-chip=""
+			density="compact"
+			hierarchy="tertiary"
+			title={title}
+			onClick={open}
+		>
 			{label}
 		</Button>
 	);

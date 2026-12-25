@@ -2,6 +2,8 @@
 
 ## [0.3.0] - 2026-12-25
 
+- The composer footer chip uses the footer's own small secondary type and colour, matching the model picker and the
+  figures beside it.
 - Skills (the `skills` section) and MCP tools (`mcp` tools) are categories of their own in the composition, the
   donut and the overview tiles.
 - A polished dashboard: an occupancy donut of the composition with hover linkage to the legend, rows and stat tiles;
