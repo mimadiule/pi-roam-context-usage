@@ -56,6 +56,8 @@
 ## 环境要求
 
 - **Pi Roam** `^1.11.0`（作为 peerDependency 声明）。
+  - `pi-roam plugin install` 会按这个范围校验并**拒绝**更旧的版本（例如 1.10.x 会报 `needs Pi Roam ^1.11.0`）。
+  - 手动放置（方式 C）不做此校验：插件在 1.10.x 上可以加载，但未经完整验证，遇到问题请先升级 Pi Roam。
 - 开发/测试时需要 **Node.js ≥ 26.15.1** 与 npm。
 - 操作系统：Windows / macOS / Linux 均可（Pi Roam 的数据目录位置由 `pi-roam paths` 给出）。
 
@@ -72,8 +74,8 @@ Pi Roam 的插件来源有三种：**npm 包**、**git 仓库**、**本地文件
 仓库地址：`https://github.com/mimadiule/pi-roam-context-usage`
 
 ```sh
-# 1) 确保 Pi 正在运行（pi-roam 会后台启动）
-pi-roam
+# 1) 确保 Pi 正在运行（裸 `pi-roam` 在部分版本上不会自动后台启动，用 start）
+pi-roam start
 
 # 2) 安装 git 源（短写法）
 pi-roam plugin install git:github.com/mimadiule/pi-roam-context-usage --yes
@@ -122,10 +124,13 @@ npm publish --access public
 
 1. 把仓库克隆或复制到本机，例如 `D:\plugins\pi-roam-context-usage`（文件夹里要有 `plugin.json`）。
 2. 把文件夹放进 Pi 的插件根目录（**方案 1**，`Apply` 或重启后加载）：
-   - 某个 Pi 自己的：`<config>/pi/server/<name>/plugins/<任意文件夹名>/`，默认 Pi 即：
+   - 或全机器所有 Pi 共用（**Windows 推荐，实测可加载**）：`<config>/pi/plugins/context-usage/`，即
+     - macOS / Linux：`~/.config/pi/plugins/context-usage/`
+     - Windows：`C:\Users\<你>\.config\pi\plugins\context-usage\`
+   - 或某个 Pi 自己的：`<config>/pi/server/<name>/plugins/<任意文件夹名>/`，默认 Pi 即：
      - macOS / Linux：`~/.config/pi/server/default/plugins/context-usage/`
      - Windows：`C:\Users\<你>\.config\pi\server\default\plugins\context-usage\`
-   - 或全机器所有 Pi 共用：`<config>/pi/plugins/context-usage/`（同名时 Pi 自己的副本优先）。
+   - 同名时 Pi 自己的副本优先。
    - 放好后执行 `pi-roam apply`（或在 Plugins 页面点 **Apply**）。
 3. 或者不复制，直接作为文件夹来源安装：
 
